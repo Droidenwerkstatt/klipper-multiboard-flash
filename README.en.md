@@ -80,7 +80,7 @@ cd ~/klipper-multiboard
 
 # 3. Register its devices
 echo /dev/serial/by-id/usb-Klipper_stm32f446xx_XXXX-if00 \
-     > ~/printer_data/klipper_boards/octopus.devices
+     > ~/klipper_boards/octopus.devices
 
 # 4. Rehearse first
 DRY_RUN=1 ./klipper-build.sh flash octopus
@@ -118,7 +118,7 @@ DRY_RUN=1 ./klipper-build.sh flash octopus
 ## Layout
 
 ```
-~/printer_data/klipper_boards/
+~/klipper_boards/
     octopus.config       Kconfig selection      <- back this up
     octopus.devices      by-id paths
     nhk36.config
