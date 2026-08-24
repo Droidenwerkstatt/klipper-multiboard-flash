@@ -1,2 +1,9 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Shell-Scripts MUESSEN Unix-Zeilenenden behalten.
+# Ohne diese Zeile macht Git unter Windows CRLF daraus und das Script
+# scheitert auf dem Drucker mit: "bash: ...: /usr/bin/env: bad interpreter"
+*.sh        text eol=lf
+*.yml       text eol=lf
+*.devices   text eol=lf
+*.md        text eol=lf
+LICENSE     text eol=lf
+.gitignore  text eol=lf

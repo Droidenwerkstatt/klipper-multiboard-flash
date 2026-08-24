@@ -1,0 +1,14 @@
+# Build-Ausgaben und Zustandsdateien gehoeren nicht ins Repo
+*.flashed
+*.tmp
+builds/
+out/
+
+# Eigene Board-Configs liegen beim Nutzer, nicht hier.
+# Wer sie versionieren will, nimmt ein eigenes Repo dafuer.
+*.config
+!examples/*.config
+
+# Editor / OS
+.DS_Store
+*.swp

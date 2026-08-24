@@ -1,0 +1,9 @@
+# BigTreeTech Octopus (STM32F446) -- Mainboard
+#
+# Eine Zeile pro physischem Board. Die Pfade findest du mit:
+#     ./klipper-build.sh usb
+#
+# Wichtig: immer den /dev/serial/by-id/-Pfad nehmen, nicht /dev/ttyACM0.
+# Der by-id-Pfad enthaelt die Chip-ID und bleibt ueber Neustarts stabil.
+
+/dev/serial/by-id/usb-Klipper_stm32f446xx_45002C001050535556323420-if00

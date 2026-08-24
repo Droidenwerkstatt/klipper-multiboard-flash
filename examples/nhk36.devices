@@ -1,0 +1,11 @@
+# LDO Nitehawk-36 (RP2040) -- Toolhead-Boards eines Stealthchanger
+#
+# Alle NHK36 sind baugleich: EINE .config, EINE Firmware, mehrfach geflasht.
+# Unterschieden werden sie nur ueber die Chip-ID im by-id-Pfad.
+#
+# Pfade ermitteln mit:  ./klipper-build.sh usb
+
+/dev/serial/by-id/usb-Klipper_rp2040_323232323619413F-if00   # T0
+/dev/serial/by-id/usb-Klipper_rp2040_3232323236598300-if00   # T1
+# /dev/serial/by-id/usb-Klipper_rp2040_XXXXXXXXXXXXXXXX-if00   # T2
+# /dev/serial/by-id/usb-Klipper_rp2040_XXXXXXXXXXXXXXXX-if00   # T3
