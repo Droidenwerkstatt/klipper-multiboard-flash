@@ -114,6 +114,7 @@ DRY_RUN=1 ./klipper-build.sh flash octopus
 | `FLASH_METHOD` | `auto` | `auto` \| `katapult` \| `make` |
 | `BOOTLOADER_WAIT` | `20` | Seconds to wait for the bootloader |
 | `DRY_RUN` | `0` | `1` = show what would happen, touch nothing |
+| `FORCE` | `0` | `1` = always do a full rebuild |
 
 ## Layout
 
