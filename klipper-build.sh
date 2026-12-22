@@ -35,11 +35,12 @@
 # Umgebungsvariablen:
 #   DRY_RUN=1        nichts flashen, nur zeigen was passieren wuerde
 #   FLASH_METHOD=    auto (Standard) | katapult | make
+#   FORCE=1          immer komplett neu bauen
 #   BOOTLOADER_WAIT= Sekunden, die auf den Bootloader gewartet wird (20)
 
 set -euo pipefail
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.0.1"
 
 KLIPPER_DIR="${KLIPPER_DIR:-$HOME/klipper}"
 CONFIG_DIR="${CONFIG_DIR:-$HOME/klipper_boards}"
@@ -89,17 +90,42 @@ do_menu() {
     info "Config gespeichert: $(cfg_of "$board")"
 }
 
+# Klippers Makefile baut nur neu, wenn sich Firmware-Quellen geaendert haben.
+# Eine neue Git-Version allein loest keinen Build aus. Deshalb: eingebaute
+# Version mit dem Host vergleichen und bei Abweichung (oder FORCE=1) aufraeumen.
+# .flashed (Flash-Historie fuer "status") bleibt dabei erhalten.
+version_matches() {
+    local built host
+    built="$(built_version "$1")"; host="$(host_version)"
+    case "$built" in "$host"|"$host"-[0-9]*) return 0 ;; esac
+    return 1
+}
+
+clean_if_outdated() {
+    local board="$1" out
+    out="$(out_of "$board")"
+    [ -f "$out"klipper.dict ] || return 0
+    if [ "${FORCE:-0}" != "1" ] && version_matches "$board"; then
+        return 0
+    fi
+    info "Board '$board': $(built_version "$board") -> $(host_version), baue komplett neu"
+    find "$out" -mindepth 1 ! -name .flashed -delete
+}
+
 do_build() {
     local board="$1" cfg out
     cfg="$(cfg_of "$board")"
     out="$(out_of "$board")"
     [ -f "$cfg" ] || die "Keine Config fuer '$board' ($cfg). Erst: $0 new $board"
     mkdir -p "$out"
+    clean_if_outdated "$board"
     info "Board '$board': olddefconfig (neue Kconfig-Optionen uebernehmen)"
     kmake "$board" olddefconfig
     info "Board '$board': build -> $out"
     kmake "$board" -j"$(nproc)"
     echo "    Firmware: $(firmware_path "$board")"
+    echo "    Version:  $(built_version "$board")"
+    version_matches "$board" || die "Version passt nicht zum Host ($(host_version))"
 }
 
 firmware_path() {
@@ -444,5 +470,5 @@ case "$cmd" in
         fi
         info "Build-Verzeichnis(se) geloescht (Configs bleiben erhalten)" ;;
     *)
-        sed -n '2,38p' "$0" | sed 's/^# \{0,1\}//' ;;
+        sed -n '2,39p' "$0" | sed 's/^# \{0,1\}//' ;;
 esac

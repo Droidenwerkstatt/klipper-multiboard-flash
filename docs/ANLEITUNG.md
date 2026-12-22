@@ -330,6 +330,18 @@ direkten Weg ohne Fallback.
 
 `OUT` ohne Schrägstrich am Ende. Make hängt den Dateinamen direkt an.
 
+### Neue Klipper-Version, aber es wird nichts gebaut
+
+`make` baut nur neu, wenn sich Firmware-Quellen geändert haben. Bringt ein
+Update nur Änderungen an Host-Software oder Doku, meldet es
+`Nothing to be done for 'all'` und die alte Versionsnummer bleibt in der
+Firmware. Seit 1.0.1 vergleicht das Script die gebaute Version mit dem Host und
+baut bei Abweichung komplett neu. Von Hand erzwingen:
+
+```bash
+FORCE=1 ./klipper-build.sh build all
+```
+
 ### Ein Board taucht nach dem Flashen nicht wieder auf
 
 Katapult springt nach dem Schreiben in die Anwendung; die Neu-Enumeration

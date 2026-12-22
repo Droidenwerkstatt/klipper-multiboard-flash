@@ -118,6 +118,7 @@ Die ausführliche Fassung steht in der **[Anleitung](docs/ANLEITUNG.md)**.
 | `FLASH_METHOD` | `auto` | `auto` \| `katapult` \| `make` |
 | `BOOTLOADER_WAIT` | `20` | Sekunden Wartezeit auf den Bootloader |
 | `DRY_RUN` | `0` | `1` = nichts flashen, nur zeigen |
+| `FORCE` | `0` | `1` = immer komplett neu bauen |
 
 ## Ablage
 
