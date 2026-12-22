@@ -3,7 +3,6 @@
 # Alle NHK36 sind baugleich: EINE .config, EINE Firmware, mehrfach geflasht.
 # Unterschieden werden sie nur ueber die Chip-ID im by-id-Pfad.
 #
-# Kommentare nur in eigener Zeile, nicht hinter dem Pfad.
 # Pfade ermitteln mit:  ./klipper-build.sh usb
 
 # T0

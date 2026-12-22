@@ -106,7 +106,7 @@ Das öffnet `menuconfig`. Nach dem Speichern liegt die Auswahl in
 `$CONFIG_DIR/octopus.config` und wird nie wieder überschrieben.
 
 Zuletzt die Geräte eintragen — eine Zeile pro physischem Board. Kommentare mit
-`#` sind erlaubt, aber nur in einer eigenen Zeile, nicht hinter dem Pfad:
+`#` sind erlaubt (hinter dem Pfad erst ab Version 1.0.2):
 
 ```bash
 cat > ~/printer_data/klipper_boards/octopus.devices <<'EOF'
@@ -153,8 +153,8 @@ DRY_RUN=1 ./klipper-build.sh flash all
 Zeigt jeden Schritt inklusive der konkreten `flashtool.py`-Aufrufe, fasst aber
 kein Board an.
 
-> **Nicht während eines Drucks starten.** Gebaut wird auch im Trockenlauf, und
-> der Klipper-Dienst wird dabei kurz angehalten und wieder gestartet.
+> Gebaut wird auch im Trockenlauf. Der Klipper-Dienst läuft dabei weiter —
+> bis Version 1.0.1 wurde er kurz angehalten, was einen Druck abbricht.
 
 ---
 

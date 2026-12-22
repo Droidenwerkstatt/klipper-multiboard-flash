@@ -113,7 +113,7 @@ DRY_RUN=1 ./klipper-build.sh flash octopus
 | `KLIPPER_SERVICE` | `klipper` | systemd service paused while flashing |
 | `FLASH_METHOD` | `auto` | `auto` \| `katapult` \| `make` |
 | `BOOTLOADER_WAIT` | `20` | Seconds to wait for the bootloader |
-| `DRY_RUN` | `0` | `1` = flash nothing, only show the steps (still stops Klipper briefly) |
+| `DRY_RUN` | `0` | `1` = flash nothing, only show the steps (still builds) |
 | `FORCE` | `0` | `1` = always do a full rebuild |
 
 ## Layout

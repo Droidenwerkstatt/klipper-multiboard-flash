@@ -40,7 +40,7 @@
 
 set -euo pipefail
 
-SCRIPT_VERSION="1.0.1"
+SCRIPT_VERSION="1.0.2"
 
 KLIPPER_DIR="${KLIPPER_DIR:-$HOME/klipper}"
 CONFIG_DIR="${CONFIG_DIR:-$HOME/klipper_boards}"
@@ -65,7 +65,13 @@ devs_of()  { echo "$CONFIG_DIR/$1.devices"; }
 
 # Klipper-Dienst waehrend des Flashens anhalten (USB-Port ist sonst belegt)
 KLIPPER_SERVICE="${KLIPPER_SERVICE:-klipper}"
-svc() { sudo systemctl "$1" "$KLIPPER_SERVICE" 2>/dev/null || true; }
+svc() {
+    if [ "$DRY_RUN" = "1" ]; then
+        echo "    [dry-run] systemctl $1 $KLIPPER_SERVICE"
+        return 0
+    fi
+    sudo systemctl "$1" "$KLIPPER_SERVICE" 2>/dev/null || true
+}
 
 boards() {
     local f
@@ -368,7 +374,8 @@ do_status() {
 device_list() {
     local f; f="$(devs_of "$1")"
     [ -f "$f" ] || return 0
-    grep -vE '^\s*(#|$)' "$f" || true
+    # Kommentarzeilen, Kommentare hinter dem Pfad und Leerraum entfernen
+    sed -E 's/(^|[[:space:]]+)#.*$//; s/^[[:space:]]+//; s/[[:space:]]+$//; /^$/d' "$f"
 }
 
 do_flash() {
