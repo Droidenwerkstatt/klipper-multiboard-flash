@@ -8,7 +8,7 @@ gehören zu fremden Boards und müssen durch deine eigenen ersetzt werden.
 | `octopus.devices` | Mainboard mit genau einem Gerät |
 | `nhk36.devices` | Mehrere baugleiche Toolhead-Boards unter einer Config |
 
-Kopiere sie nach `~/printer_data/klipper_boards/` und trage die Pfade aus
+Kopiere sie nach `~/klipper_boards/` (oder in dein eigenes `CONFIG_DIR`) und trage die Pfade aus
 `./klipper-build.sh usb` ein.
 
 Die zugehörigen `.config`-Dateien werden **nicht** mitgeliefert: sie entstehen

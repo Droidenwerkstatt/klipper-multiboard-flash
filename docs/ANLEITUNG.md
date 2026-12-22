@@ -65,7 +65,7 @@ cd ~/klipper && make distclean    # entfernt .config und out/
 ## 2. Einrichtung
 
 ```bash
-git clone https://github.com/<dein-user>/klipper-multiboard.git ~/klipper-multiboard
+git clone https://github.com/Droidenwerkstatt/klipper-multiboard-flash.git ~/klipper-multiboard
 chmod +x ~/klipper-multiboard/klipper-build.sh
 ```
 
@@ -105,8 +105,8 @@ Dann pro Board-Typ eine Config anlegen:
 Das öffnet `menuconfig`. Nach dem Speichern liegt die Auswahl in
 `$CONFIG_DIR/octopus.config` und wird nie wieder überschrieben.
 
-Zuletzt die Geräte eintragen — eine Zeile pro physischem Board, Kommentare mit
-`#` sind erlaubt:
+Zuletzt die Geräte eintragen — eine Zeile pro physischem Board. Kommentare mit
+`#` sind erlaubt, aber nur in einer eigenen Zeile, nicht hinter dem Pfad:
 
 ```bash
 cat > ~/printer_data/klipper_boards/octopus.devices <<'EOF'
@@ -132,11 +132,13 @@ cd ~/klipper-multiboard
 
 Was dabei pro Board passiert:
 
-1. `olddefconfig` — neue Kconfig-Optionen übernehmen
-2. Build nach `$BUILD_DIR/<board>/`
-3. Klipper-Dienst anhalten (sonst hält `klippy` die seriellen Ports offen)
-4. Für jedes Gerät: Bootloader anfordern, warten, flashen
-5. Klipper-Dienst starten
+1. Gebaute Version mit dem Host vergleichen — weicht sie ab, wird das
+   Build-Verzeichnis geleert und komplett neu gebaut
+2. `olddefconfig` — neue Kconfig-Optionen übernehmen
+3. Build nach `$BUILD_DIR/<board>/`
+4. Klipper-Dienst anhalten (sonst hält `klippy` die seriellen Ports offen)
+5. Für jedes Gerät: Bootloader anfordern, warten, flashen
+6. Klipper-Dienst starten
 
 Der Dienst wird über ein `trap` auch dann wieder gestartet, wenn ein Board
 scheitert oder du mit Strg-C abbrichst. Fehlgeschlagene Boards brechen den Lauf
@@ -150,6 +152,9 @@ DRY_RUN=1 ./klipper-build.sh flash all
 
 Zeigt jeden Schritt inklusive der konkreten `flashtool.py`-Aufrufe, fasst aber
 kein Board an.
+
+> **Nicht während eines Drucks starten.** Gebaut wird auch im Trockenlauf, und
+> der Klipper-Dienst wird dabei kurz angehalten und wieder gestartet.
 
 ---
 
@@ -232,7 +237,7 @@ Damit Updates des Scripts über Mainsail/Fluidd kommen, in `moonraker.conf`:
 type: git_repo
 channel: dev
 path: ~/klipper-multiboard
-origin: https://github.com/<dein-user>/klipper-multiboard.git
+origin: https://github.com/Droidenwerkstatt/klipper-multiboard-flash.git
 primary_branch: main
 managed_services: klipper
 is_system_service: False
@@ -341,6 +346,16 @@ baut bei Abweichung komplett neu. Von Hand erzwingen:
 ```bash
 FORCE=1 ./klipper-build.sh build all
 ```
+
+Ob sich seit dem letzten Flash an der Firmware überhaupt etwas geändert hat,
+zeigt Git. Die alte Version steht in `status`, der Commit ist der Teil hinter
+dem `g` (aus `v0.14.0-8-gf7e0207c` wird `f7e0207c`):
+
+```bash
+cd ~/klipper && git log --oneline f7e0207c..HEAD -- src lib scripts Makefile
+```
+
+Bleibt die Ausgabe leer, ist neu flashen nicht nötig.
 
 ### Ein Board taucht nach dem Flashen nicht wieder auf
 

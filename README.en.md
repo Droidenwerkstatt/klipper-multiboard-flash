@@ -113,7 +113,7 @@ DRY_RUN=1 ./klipper-build.sh flash octopus
 | `KLIPPER_SERVICE` | `klipper` | systemd service paused while flashing |
 | `FLASH_METHOD` | `auto` | `auto` \| `katapult` \| `make` |
 | `BOOTLOADER_WAIT` | `20` | Seconds to wait for the bootloader |
-| `DRY_RUN` | `0` | `1` = show what would happen, touch nothing |
+| `DRY_RUN` | `0` | `1` = flash nothing, only show the steps (still stops Klipper briefly) |
 | `FORCE` | `0` | `1` = always do a full rebuild |
 
 ## Layout
@@ -159,6 +159,14 @@ polls actively for up to `BOOTLOADER_WAIT` seconds, and then flashes with
 Harmless. `lsusb | grep -Ei "1d50|0483"` — `1d50:6177` is Katapult,
 `0483:df11` is the STM32 ROM DFU. Either way the next `flash` run detects that
 the board is already in a bootloader and flashes it directly.
+
+### New Klipper version, but nothing gets built
+
+`make` only rebuilds when firmware sources have changed. If an update only
+touches host software or docs, it reports `Nothing to be done for 'all'` and
+the old version string stays in the firmware. Since 1.0.1 the script compares
+the built version with the host and does a full rebuild if they differ. To
+force one: `FORCE=1 ./klipper-build.sh build all`.
 
 ### `out-octopusklipper.elf` and similar oddities
 
